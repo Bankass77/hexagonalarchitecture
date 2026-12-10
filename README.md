@@ -11,9 +11,14 @@ You need to run these commands from within the application directory:
 To create a note using the CLI adapter
 
 $ `java -jar -Dspring.main.web-application-type=NONE target/hexagonalarchitecture-0.0.1-SNAPSHOT.jar createNote`
+
+or with ./mvnw spring-boot:run -Dspring-boot.run.arguments=createNote
+
 **To show notes using the CLI adapter**
 
-$ `java -jar -Dspring.main.web-application-type=NONE target/hexagonalarchitecture-0.0.1-SNAPSHOT.jar showNotes`
+$ `java -jar -Dspring.main.web-application-type=NONE target/hexagonalarchitecture-0.0.1-SNAPSHOT.jar printNotes`
+
+or with ./mvnw spring-boot:run -Dspring-boot.run.arguments=printNotes
 **To start the application using the REST adapter**
 
 `$ java -jar target/hexagonalarchitecture-0.0.1-SNAPSHOT.jar`

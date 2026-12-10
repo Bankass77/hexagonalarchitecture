@@ -1,8 +1,8 @@
-package com.tutorial.hexagonalarchicture.infrastructure.adapter.input.cli;
+package com.tutorial.hexagonalarchitecture.infrastructure.adapter.input.cli;
 
 
-import com.tutorial.hexagonalarchicture.application.usecases.NoteUseCase;
-import com.tutorial.hexagonalarchicture.domain.vo.Title;
+import com.tutorial.hexagonalarchitecture.application.usecases.NoteUseCase;
+import com.tutorial.hexagonalarchitecture.domain.vo.Title;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;

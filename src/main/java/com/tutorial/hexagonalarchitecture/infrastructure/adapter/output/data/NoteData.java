@@ -1,4 +1,4 @@
-package com.tutorial.hexagonalarchicture.infrastructure.adapter.output.data;
+package com.tutorial.hexagonalarchitecture.infrastructure.adapter.output.data;
 
 
 import jakarta.persistence.Entity;

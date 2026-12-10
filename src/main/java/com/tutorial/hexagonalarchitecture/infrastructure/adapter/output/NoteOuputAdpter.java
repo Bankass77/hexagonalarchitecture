@@ -1,11 +1,11 @@
-package com.tutorial.hexagonalarchicture.infrastructure.adapter.output;
+package com.tutorial.hexagonalarchitecture.infrastructure.adapter.output;
 
-import com.tutorial.hexagonalarchicture.application.ports.NoteOutputPort;
-import com.tutorial.hexagonalarchicture.domain.entity.Note;
-import com.tutorial.hexagonalarchicture.domain.vo.Id;
-import com.tutorial.hexagonalarchicture.infrastructure.adapter.output.data.NoteData;
-import com.tutorial.hexagonalarchicture.infrastructure.adapter.output.mapper.NoteMapper;
-import com.tutorial.hexagonalarchicture.infrastructure.adapter.output.repository.NoteRepository;
+import com.tutorial.hexagonalarchitecture.application.ports.NoteOutputPort;
+import com.tutorial.hexagonalarchitecture.domain.entity.Note;
+import com.tutorial.hexagonalarchitecture.domain.vo.Id;
+import com.tutorial.hexagonalarchitecture.infrastructure.adapter.output.data.NoteData;
+import com.tutorial.hexagonalarchitecture.infrastructure.adapter.output.mapper.NoteMapper;
+import com.tutorial.hexagonalarchitecture.infrastructure.adapter.output.repository.NoteRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Component;
 

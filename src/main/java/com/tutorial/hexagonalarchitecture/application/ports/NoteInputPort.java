@@ -1,9 +1,9 @@
-package com.tutorial.hexagonalarchicture.application.ports;
+package com.tutorial.hexagonalarchitecture.application.ports;
 
-import com.tutorial.hexagonalarchicture.domain.vo.Title;
-import com.tutorial.hexagonalarchicture.application.usecases.NoteUseCase;
-import com.tutorial.hexagonalarchicture.domain.vo.Id;
-import com.tutorial.hexagonalarchicture.domain.entity.Note;
+import com.tutorial.hexagonalarchitecture.domain.vo.Title;
+import com.tutorial.hexagonalarchitecture.application.usecases.NoteUseCase;
+import com.tutorial.hexagonalarchitecture.domain.vo.Id;
+import com.tutorial.hexagonalarchitecture.domain.entity.Note;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;

@@ -1,4 +1,4 @@
-package com.tutorial.hexagonalarchicture;
+package com.tutorial.hexagonalarchitecture;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

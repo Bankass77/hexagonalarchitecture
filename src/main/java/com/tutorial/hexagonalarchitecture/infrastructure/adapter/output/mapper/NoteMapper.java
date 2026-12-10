@@ -1,9 +1,10 @@
-package com.tutorial.hexagonalarchicture.infrastructure.adapter.output.mapper;
+package com.tutorial.hexagonalarchitecture.infrastructure.adapter.output.mapper;
 
-import com.tutorial.hexagonalarchicture.domain.entity.Note;
-import com.tutorial.hexagonalarchicture.domain.vo.Id;
-import com.tutorial.hexagonalarchicture.domain.vo.Title;
-import com.tutorial.hexagonalarchicture.infrastructure.adapter.output.data.NoteData;
+import com.tutorial.hexagonalarchitecture.domain.entity.Note;
+import com.tutorial.hexagonalarchitecture.domain.vo.Id;
+import com.tutorial.hexagonalarchitecture.domain.vo.Title;
+import com.tutorial.hexagonalarchitecture.infrastructure.adapter.input.rest.NoteResponse;
+import com.tutorial.hexagonalarchitecture.infrastructure.adapter.output.data.NoteData;
 
 public class NoteMapper {
 
@@ -22,5 +23,14 @@ public class NoteMapper {
                 .content(note.getContent())
                 .creationTime(note.getCreationTime())
                 .build();
+    }
+
+    public static NoteResponse noteToNoteResponse(Note note) {
+        return new NoteResponse(
+                note.getId().toString(),
+                note.getTitle().getName(),
+                note.getContent(),
+                note.getCreationTime().toString()
+        );
     }
 }

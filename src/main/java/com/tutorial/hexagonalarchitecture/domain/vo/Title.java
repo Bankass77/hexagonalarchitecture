@@ -1,4 +1,4 @@
-package com.tutorial.hexagonalarchicture.domain.vo;
+package com.tutorial.hexagonalarchitecture.domain.vo;
 
 import lombok.Getter;
 

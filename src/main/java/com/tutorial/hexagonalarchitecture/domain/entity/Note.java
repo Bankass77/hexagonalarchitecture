@@ -1,8 +1,8 @@
-package com.tutorial.hexagonalarchicture.domain.entity;
+package com.tutorial.hexagonalarchitecture.domain.entity;
 
 
-import com.tutorial.hexagonalarchicture.domain.vo.Title;
-import com.tutorial.hexagonalarchicture.domain.vo.Id;
+import com.tutorial.hexagonalarchitecture.domain.vo.Title;
+import com.tutorial.hexagonalarchitecture.domain.vo.Id;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,6 +1,6 @@
-package com.tutorial.hexagonalarchicture;
+package com.tutorial.hexagonalarchitecture;
 
-import com.tutorial.hexagonalarchicture.infrastructure.adapter.input.cli.NoteCliAdapter;
+import com.tutorial.hexagonalarchitecture.infrastructure.adapter.input.cli.NoteCliAdapter;
 import org.apache.tomcat.util.http.InvalidParameterException;
 import org.springframework.boot.CommandLineRunner;
 

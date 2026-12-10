@@ -1,10 +1,11 @@
-package com.tutorial.hexagonalarchicture.infrastructure.adapter.input.rest;
+package com.tutorial.hexagonalarchitecture.infrastructure.adapter.input.rest;
 
 
-import com.tutorial.hexagonalarchicture.application.usecases.NoteUseCase;
-import com.tutorial.hexagonalarchicture.domain.entity.Note;
-import com.tutorial.hexagonalarchicture.domain.vo.Id;
-import com.tutorial.hexagonalarchicture.domain.vo.Title;
+import com.tutorial.hexagonalarchitecture.application.usecases.NoteUseCase;
+import com.tutorial.hexagonalarchitecture.domain.entity.Note;
+import com.tutorial.hexagonalarchitecture.domain.vo.Id;
+import com.tutorial.hexagonalarchitecture.domain.vo.Title;
+import com.tutorial.hexagonalarchitecture.infrastructure.adapter.output.mapper.NoteMapper;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,14 +22,13 @@ public class NoteRestAdapter {
 
 
     @PostMapping("/note")
-    private void createNote(@RequestBody NotePayload notePayload) {
+    public void createNote(@RequestBody NotePayload notePayload) {
 
         noteUseCase.createNote(Title.of(notePayload.title()), notePayload.content());
-
     }
 
     @PutMapping("/{id}/note")
-    private void updateNote(@RequestBody NotePayload notePayload, @PathVariable String id) {
+    public void updateNote(@RequestBody NotePayload notePayload, @PathVariable String id) {
 
         Note note = Note.of(Title.of(notePayload.title()), notePayload.content());
         noteUseCase.updateNote(Id.withId(id), note);
@@ -36,13 +36,15 @@ public class NoteRestAdapter {
 
 
     @GetMapping("/notes")
-    private List<Note> getNotes() {
+    public List<NoteResponse> getNotes() {
 
-        return noteUseCase.getNotes();
+        return noteUseCase.getNotes().stream()
+                .map(NoteMapper::noteToNoteResponse)
+                .toList();
     }
 
     @DeleteMapping("/{id}")
-    private void deleteNote(@PathVariable String id) {
+    public void deleteNote(@PathVariable String id) {
         noteUseCase.deleteNote(Id.withId(id));
     }
 }

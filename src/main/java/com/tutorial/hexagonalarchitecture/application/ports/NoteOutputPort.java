@@ -1,7 +1,7 @@
-package com.tutorial.hexagonalarchicture.application.ports;
+package com.tutorial.hexagonalarchitecture.application.ports;
 
-import com.tutorial.hexagonalarchicture.domain.entity.Note;
-import com.tutorial.hexagonalarchicture.domain.vo.Id;
+import com.tutorial.hexagonalarchitecture.domain.entity.Note;
+import com.tutorial.hexagonalarchitecture.domain.vo.Id;
 
 import java.util.List;
 

@@ -1,8 +1,8 @@
-package com.tutorial.hexagonalarchicture.application.usecases;
+package com.tutorial.hexagonalarchitecture.application.usecases;
 
-import com.tutorial.hexagonalarchicture.domain.vo.Title;
-import com.tutorial.hexagonalarchicture.domain.vo.Id;
-import com.tutorial.hexagonalarchicture.domain.entity.Note;
+import com.tutorial.hexagonalarchitecture.domain.vo.Title;
+import com.tutorial.hexagonalarchitecture.domain.vo.Id;
+import com.tutorial.hexagonalarchitecture.domain.entity.Note;
 
 import java.util.List;
 

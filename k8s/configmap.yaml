@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hexagonalarchitecture-app
+data:
+  DATABASE_URL: "jdbc:postgresql://hexagonalarchitecture-app-postgresql:5432/note-db"
+  DATABASE_DRIVER: "org.postgresql.Driver"
+  DATABASE_DIALECT: "org.hibernate.dialect.PostgreSQLDialect"

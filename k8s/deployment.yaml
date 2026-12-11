@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hexagonalarchitecture-app
+  labels:
+    app: hexagonalarchitecture-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hexagonalarchitecture-app
+  template:
+    metadata:
+      labels:
+        app: hexagonalarchitecture-app
+    spec:
+      initContainers:
+        - name: hexagonalarchitecture-app-postgresql-init
+          image: postgres:19
+          command: ['sh', '-c', 'until pg_isready -h hexagonalarchitecture-app-postgresql.default.svc.cluster.local -p 5432; do echo "waiting for postgresql..."; sleep 5; done']
+      containers:
+        - name: hexagonalarchitecture-app
+          image: amadouguindo/hexagonalarchitecture:1.0
+          envFrom:
+            - configMapRef:
+                name: hexagonalarchitecture-app
+            - secretRef:
+                name: hexagonalarchitecture-app
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            failureThreshold: 3

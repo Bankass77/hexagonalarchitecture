@@ -3,11 +3,10 @@ spring:
     name: hexagonalarchicture
 
 datasource:
-  url: jdbc:h2:file:./note-h2-db
-  username: sa
-  password: password
-  driverClassName: org.h2;Driver
+  url: ${DATABASE_URL:jdbc:h2:mem:note-h2-db}
+  username:  ${DATABASE_USERNAME:sa}
+  password:  ${DATABASE_PASSWORD:password}
+  driverClassName:  ${DATABASE_DRIVER:org.h2.Driver}
 jpa:
-  datasource-platform: org.hibernate.dialect.H2Dialect
-  hibernate:
-    ddl-auto: update
+  datasource-platform: ${DATABASE_DIALECT:org.hibernate.dialect.H2Dialect}
+

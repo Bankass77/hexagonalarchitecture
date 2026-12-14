@@ -34,3 +34,37 @@ or with ./mvnw spring-boot:run -Dspring-boot.run.arguments=printNotes
 **To show notes using the REST adapter**
 
 `$ curl http://localhost:8080/api/v1/note `
+
+**Ordre de déploiement**
+
+# créer le namespace
+kubectl apply -f k8s/namespace.yaml
+
+# Créer les configurations
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/secret.yaml
+kubectl apply -f k8s/database.yaml
+
+# Déployer l'application
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/database-service.yaml
+kubectl apply -f k8s/service.yaml
+
+# Vérifier le déploiement
+kubectl -n hexagonalarchitecture-app get pods -w
+
+Vérifications
+
+# Etats des pods
+kubectl -n hexagonalarchitecture-app get pods
+
+# Logs
+kubectl  -n hexagonalarchitecture-app logs -l app=hexagonalarchitecture-app -f
+
+# Décrire un pod(debuggings)
+kubectl -n hexagonalarchitecture-app describe pod hexagonalarchitecture-app-xxxxx
+
+# Test de connectivité interne
+kubectl -n hexagonalarchitecture-app run curl --rm -it --image=curlimages/curl -- \
+                curl http://hexagonalarchitecture-app/actuator/health
+

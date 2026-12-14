@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hexagonalarchitecture-app
+  namespace: default
   labels:
     app: hexagonalarchitecture-app
 spec:
@@ -9,6 +10,11 @@ spec:
   selector:
     matchLabels:
       app: hexagonalarchitecture-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   template:
     metadata:
       labels:
@@ -20,19 +26,26 @@ spec:
           command: ['sh', '-c', 'until pg_isready -h hexagonalarchitecture-app-postgresql.default.svc.cluster.local -p 5432; do echo "waiting for postgresql..."; sleep 5; done']
       containers:
         - name: hexagonalarchitecture-app
-          image: amadouguindo/hexagonalarchitecture:1.0
+          image: hexagonalarchitecture:fixed
           envFrom:
             - configMapRef:
                 name: hexagonalarchitecture-app
             - secretRef:
                 name: hexagonalarchitecture-app
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
           ports:
             - containerPort: 8080
           livenessProbe:
             httpGet:
               path: /actuator/health
               port: 8080
-            initialDelaySeconds: 60
+            initialDelaySeconds: 90
             periodSeconds: 10
             failureThreshold: 3
           readinessProbe:
@@ -42,3 +55,17 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 5
             failureThreshold: 3
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 10"]
+      terminationGracePeriodSeconds: 45
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: hexagonalarchitecture-app
+                topologyKey: kubernetes.io/hostname

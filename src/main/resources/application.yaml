@@ -1,12 +1,29 @@
 spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
   application:
     name: hexagonalarchicture
-
-datasource:
-  url: ${DATABASE_URL:jdbc:h2:mem:note-h2-db}
-  username:  ${DATABASE_USERNAME:sa}
-  password:  ${DATABASE_PASSWORD:password}
-  driverClassName:  ${DATABASE_DRIVER:org.h2.Driver}
-jpa:
-  datasource-platform: ${DATABASE_DIALECT:org.hibernate.dialect.H2Dialect}
-
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:note-h2-db}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:password}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+  jpa:
+    database-platform: ${DATABASE_DIALECT:org.hibernate.dialect.H2Dialect}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      probe:
+        enabled: true
+      show-details: when_authorized
+  health:
+    liveness-state:
+      enabled: true
+    readiness-state:
+      enabled: true
+server:
+  shutdown: graceful
